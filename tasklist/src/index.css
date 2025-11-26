@@ -1,0 +1,684 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  color: #0f172a;
+}
+
+/* Titres principaux */
+.tasks-header h1,
+.detail-header h2,
+.sidebar-header h2 {
+  font-family: "Stack Sans Text", sans-serif;
+  font-weight: 600;
+}
+
+/* Petits titres de section dans la sidebar */
+.sidebar-section-title {
+  font-family: "Stack Sans Text", sans-serif;
+  font-weight: 500;
+}
+
+/* Boutons principaux un peu plus “stack” aussi */
+.add-task-btn,
+.primary-btn {
+  font-family: "Stack Sans Text", sans-serif;
+  font-weight: 500;
+}
+
+
+/* Conteneur global */
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0;
+}
+
+.layout {
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+  display: grid;
+  /* sidebar plus large, colonne centrale encore plus large */
+  grid-template-columns: 390px 60fr;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+  background: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+  padding: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+}
+
+.sidebar-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.sidebar-section {
+  margin-top: 12px;
+}
+
+.sidebar-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.sidebar-item,
+.sidebar-pill {
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 999px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  color: #374151;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+.sidebar-item:hover,
+.sidebar-pill:hover {
+  background: #e5f2ff;
+}
+
+.sidebar-item-active {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #f9fafb;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-pill-active {
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 12px;
+}
+
+.sidebar-user {
+  margin-bottom: 8px;
+  color: #6b7280;
+}
+
+.sidebar-logout {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* ===== MAIN ===== */
+
+.main {
+  display: grid;
+  grid-template-columns: 3fr 1.4fr;  /* colonne centrale élargie */
+}
+
+/* Colonne centrale : liste */
+
+.tasks-column {
+  padding: 20px 22px;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tasks-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tasks-header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.tasks-count {
+  font-size: 14px;
+  color: #6b7280;
+  background: #eef2ff;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.add-task-btn {
+  border-radius: 999px;
+  border: none;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #22c55e, #14b8a6);
+  color: #f9fafb;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+}
+
+.add-task-btn:hover {
+  filter: brightness(1.05);
+}
+
+.tasks-toolbar {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.tasks-toolbar select {
+  margin-left: 4px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+}
+
+/* Liste des tâches */
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  max-height: calc(100vh - 190px);
+}
+
+.task-row {
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.task-row:hover {
+  background: #f1f5f9;
+  box-shadow: 0 6px 12px rgba(148, 163, 184, 0.25);
+}
+
+.task-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-row-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.task-row-title input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+}
+
+.task-row-arrow {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+  color: #9ca3af;
+}
+
+.task-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.task-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* catégories plus "fixées" : look sympa, pas danger */
+.task-chip-category {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+/* Colonne droite : détails */
+
+.detail-column {
+  padding: 20px 22px;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header h2 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+}
+
+.detail-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.detail-field span {
+  color: #6b7280;
+}
+
+.detail-field input,
+.detail-field textarea,
+.detail-field select {
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 7px 9px;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.detail-field textarea {
+  resize: vertical;
+}
+
+.detail-row {
+  display: flex;
+  gap: 10px;
+}
+
+.detail-chips-readonly {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;  /* tout à droite */
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.primary-btn {
+  border-radius: 10px;
+  border: none;
+  padding: 7px 16px;
+  background: #22c55e;
+  cursor: pointer;
+  font-size: 13px;
+  color: white;
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.3);
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+.danger-btn {
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  padding: 7px 16px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Le pill qui contient aussi la croix */
+.sidebar-pill-with-x {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Label de la catégorie */
+.sidebar-pill-label {
+  flex: 1;
+  text-align: left;
+}
+
+/* La croix, cachée par défaut */
+.sidebar-pill-delete {
+  font-size: 11px;
+  color: #9ca3af;
+  padding: 0 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+/* Quand on hover le pill (donc quand la couleur change), on montre la croix */
+.sidebar-pill-with-x:hover .sidebar-pill-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hover sur la croix elle-même */
+.sidebar-pill-with-x:hover .sidebar-pill-delete:hover {
+  color: #ef4444;
+}
+
+/* Le pill de catégorie qui contient aussi les icônes */
+.sidebar-pill-with-icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sidebar-pill-label {
+  flex: 1;
+  text-align: left;
+}
+
+/* Container des icônes (crayon + croix) */
+.sidebar-pill-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Crayon et croix : cachés au repos */
+.sidebar-pill-edit,
+.sidebar-pill-delete {
+  font-size: 11px;
+  color: #9ca3af;
+  padding: 0 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+/* Au hover du pill: on montre les deux icônes */
+.sidebar-pill-with-icons:hover .sidebar-pill-edit,
+.sidebar-pill-with-icons:hover .sidebar-pill-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Petit effet hover sur le crayon */
+.sidebar-pill-edit:hover {
+  color: #0ea5e9; /* bleu clair */
+  transform: translateY(-1px);
+}
+
+/* Petit effet hover sur la croix */
+.sidebar-pill-delete:hover {
+  color: #ef4444;
+  transform: translateY(-1px);
+}
+
+.category-input-wrapper {
+  position: relative;
+}
+
+.category-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin-top: 4px;
+  list-style: none;
+  padding: 4px 0;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  max-height: 160px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+}
+
+.category-suggestions li {
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.category-suggestions li:hover {
+  background: #eff6ff;
+}
+
+.tasks-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================
+   DARK MODE (Home)
+   S'applique quand <html data-theme="dark">
+============================ */
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at top left, #1d4ed8 0, transparent 55%),
+    radial-gradient(circle at bottom right, #f97316 0, transparent 55%),
+    #020617;
+  color: #e5e7eb;
+}
+
+/* On laisse le gradient en fond, layout = transparent */
+:root[data-theme="dark"] .layout {
+  background: transparent;
+}
+
+/* Sidebar en mode dark */
+:root[data-theme="dark"] .sidebar {
+  background: rgba(15, 23, 42, 0.96);
+  border-right: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+:root[data-theme="dark"] .sidebar-header h2 {
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .sidebar-section-title {
+  color: #9ca3af;
+}
+
+:root[data-theme="dark"] .sidebar-item,
+:root[data-theme="dark"] .sidebar-pill {
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .sidebar-item:hover,
+:root[data-theme="dark"] .sidebar-pill:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+:root[data-theme="dark"] .sidebar-pill-active {
+  background: rgba(59, 130, 246, 0.22);
+  color: #bfdbfe;
+}
+
+:root[data-theme="dark"] .sidebar-user {
+  color: #9ca3af;
+}
+
+:root[data-theme="dark"] .sidebar-logout {
+  color: #fecaca;
+}
+
+/* Colonne centrale + colonne droite en dark */
+:root[data-theme="dark"] .tasks-column {
+  background: rgba(15, 23, 42, 0.98);
+  border-right: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+:root[data-theme="dark"] .detail-column {
+  background: rgba(15, 23, 42, 0.98);
+}
+
+/* Header "Aujourd'hui" reste comme ton CSS, juste le counter */
+:root[data-theme="dark"] .tasks-count {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Lignes de tâches en dark */
+:root[data-theme="dark"] .task-row {
+  background: #020617;
+  border-color: #111827;
+}
+
+:root[data-theme="dark"] .task-row:hover {
+  background: #0b1220;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.9);
+}
+
+/* Chips (date, état, etc.) */
+:root[data-theme="dark"] .task-chip {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .task-chip-category {
+  background: rgba(59, 130, 246, 0.25);
+  color: #bfdbfe;
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+/* Formulaire de droite */
+:root[data-theme="dark"] .detail-field span {
+  color: #9ca3af;
+}
+
+:root[data-theme="dark"] .detail-field input,
+:root[data-theme="dark"] .detail-field textarea,
+:root[data-theme="dark"] .detail-field select {
+  background: #020617;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+/* Suggestions de catégories en dark */
+:root[data-theme="dark"] .category-suggestions {
+  background: #020617;
+  border-color: #374151;
+  color: #e5e7eb;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+}
+
+:root[data-theme="dark"] .category-suggestions li:hover {
+  background: rgba(37, 99, 235, 0.3);
+}
+
+/* Bouton theme (Home) */
+.theme-toggle-btn {
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    transform 0.08s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Version dark du bouton */
+:root[data-theme="dark"] .theme-toggle-btn {
+  border-color: #1f2937;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn:hover {
+  background: rgba(30, 64, 175, 0.6);
+  border-color: #60a5fa;
+}
+
+/* Exemple CSS pour App.css (si vous l'avez gardé) */
+
+/* Assurez-vous que le conteneur est un flex pour l'alignement */
+.category-input-wrapper {
+  display: flex; 
+  align-items: center; 
+  gap: 8px; /* Espace entre l'input et le texte */
+}
+
+/* L'input prend l'espace restant */
+.category-input-wrapper input[type="text"] {
+  flex-grow: 1; 
+  min-width: 0;
+}
+
+/* Style simple pour le texte d'information */
+.category-info-text {
+  font-size: 0.85em; /* Petite taille */
+  color: var(--text-color-light); /* Couleur plus discrète */
+  white-space: nowrap; /* Empêche le texte de se couper sur deux lignes */
+  opacity: 0.7;
+}
